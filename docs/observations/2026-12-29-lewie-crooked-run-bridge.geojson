@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "avioweave_trace": 1,
+  "name": "Lewie",
+  "exported": "2026-12-30T00:43:15.338Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "78c62653-3264-4a41-8f17-5349787a8b5a",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-78.1851373, 38.9563246],
+          [-78.1849904, 38.9565862],
+          [-78.1848862, 38.9568514]
+        ]
+      },
+      "properties": {
+        "kind": "bridge",
+        "carries": "rail",
+        "over": "water",
+        "note": "goes over Crooked Run river and Country Club Rd. I see railroad ties and rails. Under tracks are thick I-Beams supported by concrete pillars. West side has two pipes over top of each other that runs just under the ties. Ibeams have fins every 2 feet that are riveted to the side, and then the Ibeams themselves have two columns of rivits  on either side of another fin that has a column of rivits where it meets the ibeam. Many rivets are un the underside of the ibeam, as there is a thin layer of metal attached to the ibeams undersdie. Between the two large ibeams, there is a metal joint that goes between the two at the bottom that appears to meet at each each \"fin\" and connection. they don't meet at a point, but at a bar that is about 8 inches long at the inner side of theibeam at that fin area. on fins whwere the angle doesn't meet - there is a bar that goes across to the other side to connect at every other fin. so every other connection has two bars meeting or 3 bars meeting on the opposite side. places that have the bar directly between the two ibeams also has a diagonal bar that runs from the 3 bars up to the top of the other ibeam. the ibeams are old with mch rust, as wella s the pipes which are a lighter color. there are  two concrete pillars in the river that support the bridge, but they have lots of rust streaks that have come down on them over the years. The utility power line runs under the bridge between the road and the pillar. The hill next to the road has some concrete piller on the upper half as well, sitting flush with the upper retaining wall made of stone. The opposite side of the road has a guardrail and what appears to be lots of rock as perhaps a built up retaining wall as well. I see a dark pole with a outward dome mirror, and sun shade visor at top about 20 feet and on the left side of the road behind a guard rail post before approaching railroad from the east so that golf carts and cars can see each other approach. Traveling east towards the railroad, a yellow and black sign is displayed about 6-8 inches wide, 2 ft high (guessing) with amber/black thick lines slanting from upper left to lower right, and a light yellow pole with drilled holes along it to adjust the sign. A diamond yellow sign further back  shows the bridge clearance is 14'2\". a sign below it in the same color shows a profile of a golf cart, and a  yellow rectangle sign below it says \"SHARE\\nTHE ROAD\", and then we see a bright yellow pole. The guard rail starts about 40 ft further back where the parking lot ends, and continues to the other side to where the golf cart road branches off.",
+        "confidence": "high", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent"
+      }
+    },
+    { "type": "Feature", "id": "ed3d9d8f-f3f0-40b4-8a89-ab65fa88ec69",
+      "geometry": { "type": "LineString", "coordinates": [[-78.1851545,38.9568085],[-78.1849772,38.9567602],[-78.184784,38.9567653],[-78.184559,38.9568559],[-78.1843764,38.9569587]] },
+      "properties": { "kind": "note", "note": "Guardrail", "confidence": "high", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "0ee41bf0-15a8-4855-8b6b-cd3cb1c8da3f",
+      "geometry": { "type": "Point", "coordinates": [-78.1848089,38.9567534] },
+      "properties": { "kind": "note", "note": "Dome mirror with pale orange sun visor and black pole behind guardrail post facing opposite side of road. placement estimated.", "confidence": "medium", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "72b3335f-e001-475a-b124-44f57ec75940",
+      "geometry": { "type": "Point", "coordinates": [-78.1847069,38.9568513] },
+      "properties": { "kind": "note", "note": "Bright yellow diamond sign of pedestrian, 6 inches of post, then 6x24inch amber yellow & black thick stripes from top right going to bottom left, tip of amber yellow, black almost hist right rounded corner, yellow, black, yellow, black covers bottom left corner but sits a little high, amber, tip of black covers bottom right corner. next is about 8 inches of bare metal post to ground. post has holes to attach signs at any height. When driving west towards railroad bridge, sits on right. retaining wall of rocks on right side begins here.", "confidence": "medium", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "45393590-f263-4c01-ae11-e314fb89e9dc",
+      "geometry": { "type": "Point", "coordinates": [-78.1845849,38.9569183] },
+      "properties": { "kind": "note", "note": "amber signs on a post. Top diamond \"14'-2\\\" clearance for bridge. Next is golf cart sillouette on amber diamond. Next is a rectangle sign about 3:1 ratio \"SHARE\\nTHE RAOD\". about 8 inches of exposed post is a lighter yellow with a column of holes in the center to add signs at any height.", "confidence": "low", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "8e19aebc-0da4-4765-bad6-2d9b428086c1",
+      "geometry": { "type": "Point", "coordinates": [-78.1846542,38.9567357] },
+      "properties": { "kind": "note", "note": "Utility pole with road light. Wires also go over to club house. location estimated.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "6503b6d5-9399-41fc-813c-096fdf872e70",
+      "geometry": { "type": "Point", "coordinates": [-78.184999,38.9568485] },
+      "properties": { "kind": "note", "note": "Sign facing west shows amber and black bars slanting from upper left to lower right - amber, black, amber, black, amber black, amber black. First/last bars only cover the tip of the rounded corners. sign is about 16 inches off the ground with a yellow post that has holes throughout. Retaining walls of stones both end here.", "confidence": "medium", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "c5297b57-9202-46e0-8404-8810b154f19f",
+      "geometry": { "type": "Point", "coordinates": [-78.1851845,38.956927] },
+      "properties": { "kind": "note", "note": "appears to be a stop sign on a green 4x4 wooden post. A 3:2 sign appears below it painted green on the back. Unable to see front of signs. stop sign is gray on the back.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "7b3193e7-d169-48a4-885c-87c807cf99f8",
+      "geometry": { "type": "Point", "coordinates": [-78.1851927,38.9568082] },
+      "properties": { "kind": "note", "note": "End of guard rail has a amber/black barred sign on it alanting from upper right to lower left. guard rail has a flat edge for the sign attached to it. Seems about 10in x 10in - and may be 2 squares sitting as a column. amber/black/amber/black/amber/black/amber/black/amber pattern for each square where the top left and bottom right corners are just a tip of yellow, and adjacent corners have amber line that runs centered. sign sits an inch above bottom of flat surface guardrail, witch sits an inch or two above the ground.", "confidence": "medium", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "18596174-0b5b-4567-bd84-9895c5f3b980",
+      "geometry": { "type": "Point", "coordinates": [-78.1843416,38.9569588] },
+      "properties": { "kind": "note", "note": "End of guard rail has a amber/black barred sign on it slanting from upper left to lower right. guard rail has a flat edge for the sign attached to it. Seems about 10in x 10in - and may be 2 squares sitting as a column. amber/black/amber/black/amber/black/amber/black/amber pattern for each square where the top right and bottom right corners are just a tip of yellow, and adjacent corners have amber line that runs centered. the bottom of the sign is flush with the ground. This side of the guardrail has overgrowth on it.", "confidence": "medium", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "66f547e5-b7ff-4178-bbb4-f6d6c579b63f",
+      "geometry": { "type": "Point", "coordinates": [-78.1849499,38.9567609] },
+      "properties": { "kind": "note", "note": "guardrail appears rusty just under railroad bridge.", "confidence": "high", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "c81e8177-9a76-49a5-bbbc-3be6c68e007c",
+      "geometry": { "type": "Point", "coordinates": [-78.1849827,38.9567042] },
+      "properties": { "kind": "note", "note": "large rocks/boulders appear rusty only under the railroad bridge.", "confidence": "high", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "4eefedd5-8ad1-41cd-8deb-dacbf990c069",
+      "geometry": { "type": "Point", "coordinates": [-78.1840559,38.9570635] },
+      "properties": { "kind": "note", "note": "White sign 2:1 \"END STATE\\nMAINTENANCE\" sits on a post about 2.5ft high, unpainted gray/metal.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "dad2631b-6a85-4eca-8208-e88c98a3a26e",
+      "geometry": { "type": "Point", "coordinates": [-78.1841403,38.9571379] },
+      "properties": { "kind": "note", "note": "William E. Carson Trail sign. yellow banner, green backround, brownish black & white photo of a mans bust in a suite. green part shows a timeline with two paragraphs/columns of text above it. Title of trail appears in both the yellow banner, and a black sign just below it. Two black posts hold up the sign.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "e40b60b8-71ed-424a-a721-b2c46ea09825",
+      "geometry": { "type": "Point", "coordinates": [-78.184556,38.9570672] },
+      "properties": { "kind": "note", "note": "Gray porta john with a white top. a dark green trash can sits next to it with a black trashback liner comming over the edge.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } },
+    { "type": "Feature", "id": "72c0b2c1-36d4-49c6-b9f4-4ea8e651c7dd",
+      "geometry": { "type": "Point", "coordinates": [-78.1845495,38.9571342] },
+      "properties": { "kind": "note", "note": "White square sign with the letter \"P\", red circle around it, and a slash from the top left of the circle to the bottom right. (no parking). Sits on a post about 2ft above ground.", "source": "observer", "observer": "Lewis Moten", "date": "2026-12-29", "traced_on": "vgin-most-recent" } }
+  ]
+}
