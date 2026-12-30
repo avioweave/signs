@@ -29,5 +29,3 @@ GeoJSON and pasted in for review. First batch (Crooked Run bridge area, Front Ro
 see `docs/observations/` for the raw intake and `docs/CATALOG.md` for the sign types identified so
 far. More observations get appended the same way, not opened as new issues — see this repo's
 running intake issue.
-
-> **Working codename — not yet confirmed by Lewis.**
