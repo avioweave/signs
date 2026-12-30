@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Signs demo</title>
+<meta name="description" content="Procedural three.js roadside signs (post + bracket + shaped face panel) traced from real field observations, with cracked/weathered paint and headlight-reactive retroreflective sheeting.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Signs">
+<meta property="og:description" content="Procedural three.js roadside signs traced from real field observations, with weathering and headlight-reactive retroreflective materials.">
+<meta property="og:url" content="https://avioweave.github.io/signs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Signs">
+<meta name="twitter:description" content="Procedural three.js roadside signs traced from real field observations, with weathering and headlight-reactive retroreflective materials.">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Signs <small>demo</small></h1>
+  <p class="lede">The 9 roadside signs Lewis traced near the Crooked Run railroad bridge
+    (Front Royal golf course), rebuilt as procedural post + bracket + face-panel geometry.
+    Drag to orbit, right-drag to pan, scroll to zoom.
+    <a href="https://github.com/avioweave/signs#readme">How it's built / data sources</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" tabindex="0" aria-label="3D gallery of the 9 catalog signs"></canvas>
+    <p class="nogl" hidden>This browser can't draw 3D (no WebGL), so the signs can't be shown.</p>
+    <div id="labels" aria-hidden="true"></div>
+  </figure>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>Weathering (issue #2)</legend>
+      <label>Cracked/weathered paint
+        <input type="range" id="weathering" min="0" max="1" step="0.05" value="0">
+        <span id="weatheringOut">0.00</span>
+      </label>
+      <p class="note">0 = brand new paint. 1 = decades of cracking, fading and grime —
+        applied to every sign's face texture, independent of post rust.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Headlight reflectivity (issue #3)</legend>
+      <label><input type="checkbox" id="retroToggle" checked> Retroreflective material
+        (uncheck for plain painted material)</label>
+      <label>Headlight angle to sign
+        <input type="range" id="headlightAngle" min="-90" max="90" step="1" value="0">
+        <span id="headlightAngleOut">0°</span>
+      </label>
+      <label>Beam <select id="beamMode">
+        <option value="low">Low beam</option>
+        <option value="high">High beam</option>
+      </select></label>
+      <label><input type="checkbox" id="nightToggle"> Night (dim ambient, so the
+        retroreflective boost actually reads)</label>
+      <p class="note">0&deg; = a driver's headlights pointed straight at the sign (brightest
+        return). &plusmn;90&deg; = headlights well off to the side (dim). High beam is both
+        brighter and a tighter cone than low beam in this model.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Facing variant</legend>
+      <label>Sign <select id="facingSign"></select></label>
+      <button type="button" id="facingToggle">Flip facing / mirror</button>
+      <p class="note">Toggles the mirrored chevron/stripe direction field-noted for the
+        pedestrian-crossing diamond and the guardrail-end markers (two facings observed).</p>
+    </fieldset>
+  </aside>
+</main>
+<footer>
+  Part of the <a href="https://github.com/avioweave">AvioWeave</a> family. Source data:
+  <a href="CATALOG.md">docs/CATALOG.md</a> and the raw field trace in
+  <a href="observations/">docs/observations/</a>. Some dimensions are measured directly from
+  the field notes; others (flagged in the catalog) are standard-size assumptions where the
+  notes didn't give an exact measurement — see the README for the full list of judgment calls.
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

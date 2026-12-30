@@ -1,0 +1,57 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #0a0d14;
+  color: #e8ecf1;
+}
+header { padding: 14px 20px 4px; }
+header h1 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+header h1 small { font-weight: 400; color: #8aa; font-size: 0.85rem; }
+header .lede { margin: 4px 0 10px; color: #aab3c0; font-size: 0.9rem; max-width: 70ch; }
+header .lede a { color: #6fd3ff; }
+main { display: flex; gap: 16px; padding: 0 20px 20px; align-items: flex-start; }
+.view {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 0;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  min-height: 420px;
+}
+#scene { width: 100%; height: 100%; display: block; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+#labels .tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: rgba(10, 13, 20, 0.72);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.side {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+fieldset.grp {
+  border: 1px solid #262b36;
+  border-radius: 8px;
+  padding: 10px 12px 12px;
+  background: #11151f;
+}
+fieldset.grp legend { padding: 0 6px; color: #8aa; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+fieldset.grp label { display: block; margin: 6px 0; font-size: 0.86rem; }
+fieldset.grp input[type="range"] { width: 100%; }
+fieldset.grp select { width: 100%; padding: 4px; background: #0d1018; color: #e8ecf1; border: 1px solid #333c4a; border-radius: 4px; }
+fieldset.grp button { margin-top: 4px; padding: 5px 10px; background: #1b2434; color: #e8ecf1; border: 1px solid #3a4558; border-radius: 4px; cursor: pointer; }
+fieldset.grp button:hover { background: #253044; }
+.note { font-size: 0.78rem; color: #8890a0; margin-top: 4px; }
+footer { padding: 0 20px 24px; color: #6c7484; font-size: 0.8rem; }
+footer a { color: #6fd3ff; }

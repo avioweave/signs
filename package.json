@@ -1,0 +1,25 @@
+{
+  "name": "@avioweave/signs",
+  "version": "0.1.0",
+  "description": "Procedural three.js road-sign geometry (post, bracket, shaped face panel) driven by real field observations. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["src/", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "three": "^0.170.0"
+  },
+  "keywords": ["avioweave", "three", "threejs", "procedural", "signs", "road-signs", "retroreflective"],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/avioweave/signs.git" }
+}
