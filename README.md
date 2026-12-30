@@ -1,5 +1,8 @@
 # AvioWeave Signs
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 A sign/billboard system for the AvioWeave family: post + sign-face geometry (diamond, rectangle,
 octagon, circle, custom shapes), correct colors, mount heights, and placement at a point, driven
 by real field observations instead of guesswork.
