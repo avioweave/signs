@@ -21,5 +21,7 @@
   "keywords": ["avioweave", "three", "threejs", "procedural", "signs", "road-signs", "retroreflective"],
   "author": "Lewis Moten",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/avioweave/signs.git" }
+  "repository": { "type": "git", "url": "https://github.com/avioweave/signs.git" },
+  "homepage": "https://avioweave.github.io/signs/",
+  "bugs": { "url": "https://github.com/avioweave/signs/issues" }
 }
