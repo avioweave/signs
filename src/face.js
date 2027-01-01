@@ -78,6 +78,148 @@ export function buildFaceBuffer(entry, { facing = 0 } = {}) {
       circleSlash(buf, w, h, w / 2, h / 2, Math.floor(w * 0.32), 3, [179, 20, 26, 255]);
       return buf;
     }
+    // --- General-catalog signs (see catalog.js's GENERAL_CATALOG comment) ---
+    case 'yield-sign': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.white));
+      const red = hexToRgba(COLORS.stopRed);
+      const border = Math.round(w * 0.07);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const onEdge = x < border || x >= w - border || y < border || y >= h - border;
+          if (onEdge) {
+            const i = (y * w + x) * 4;
+            buf[i] = red[0]; buf[i + 1] = red[1]; buf[i + 2] = red[2];
+          }
+        }
+      }
+      drawTextCentered(buf, w, h, 'YIELD', w / 2, h * 0.5 - 2, 3, red);
+      return buf;
+    }
+    case 'speed-limit-25': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.white));
+      drawTextCentered(buf, w, h, 'SPEED', w / 2, h * 0.18, 3, hexToRgba(COLORS.textBlack));
+      drawTextCentered(buf, w, h, 'LIMIT', w / 2, h * 0.42, 3, hexToRgba(COLORS.textBlack));
+      drawTextCentered(buf, w, h, '25', w / 2, h * 0.68, 6, hexToRgba(COLORS.textBlack));
+      return buf;
+    }
+    case 'one-way': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.textBlack));
+      const white = hexToRgba(COLORS.white);
+      // simplified blocky rightward arrow shaft + head, same convention as
+      // the other silhouette/glyph signs in this file.
+      for (let y = Math.floor(h * 0.3); y < h * 0.5; y++) {
+        for (let x = Math.floor(w * 0.15); x < w * 0.7; x++) {
+          const i = (y * w + x) * 4;
+          buf[i] = white[0]; buf[i + 1] = white[1]; buf[i + 2] = white[2];
+        }
+      }
+      for (let y = Math.floor(h * 0.18); y < h * 0.62; y++) {
+        for (let x = Math.floor(w * 0.65); x < w * 0.85; x++) {
+          const dy = Math.abs(y - h * 0.4);
+          if (dy < (x - w * 0.65) * 0.9) continue; // carve a triangular arrowhead
+          const i = (y * w + x) * 4;
+          buf[i] = white[0]; buf[i + 1] = white[1]; buf[i + 2] = white[2];
+        }
+      }
+      drawTextCentered(buf, w, h, 'ONE WAY', w / 2, h * 0.75, 2, white);
+      return buf;
+    }
+    case 'do-not-enter': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.stopRed));
+      const white = hexToRgba(COLORS.white);
+      for (let y = Math.floor(h * 0.38); y < h * 0.62; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          buf[i] = white[0]; buf[i + 1] = white[1]; buf[i + 2] = white[2];
+        }
+      }
+      drawTextCentered(buf, w, h, 'DO NOT', w / 2, h * 0.4, 2, hexToRgba(COLORS.stopRed));
+      drawTextCentered(buf, w, h, 'ENTER', w / 2, h * 0.52, 2, hexToRgba(COLORS.stopRed));
+      return buf;
+    }
+    case 'deer-crossing': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.warningYellow));
+      const black = hexToRgba(COLORS.textBlack);
+      // simplified blocky deer silhouette: body + neck/head + thin legs
+      for (let y = 48; y < 66; y++) {
+        for (let x = 36; x < 86; x++) {
+          const i = (y * w + x) * 4;
+          buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+        }
+      }
+      for (let y = 34; y < 50; y++) {
+        for (let x = 72; x < 84; x++) {
+          const i = (y * w + x) * 4;
+          buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+        }
+      }
+      // antlers + legs as thin strokes
+      const legsX = [40, 50, 68, 80];
+      for (const lx of legsX) {
+        for (let y = 66; y < 86; y++) {
+          for (let x = lx; x < lx + 3; x++) {
+            const i = (y * w + x) * 4;
+            buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+          }
+        }
+      }
+      return buf;
+    }
+    case 'curve-warning': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.warningYellow));
+      const black = hexToRgba(COLORS.textBlack);
+      // blocky curved-arrow glyph: a quarter-ring plus an arrowhead
+      const cx = w * 0.42; const cy = h * 0.58; const rOuter = 30; const rInner = 20;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x - cx; const dy = y - cy;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          const angle = Math.atan2(dy, dx);
+          if (d >= rInner && d <= rOuter && angle >= -Math.PI / 2 && angle <= 0) {
+            const i = (y * w + x) * 4;
+            buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+          }
+        }
+      }
+      for (let y = 30; y < 44; y++) {
+        for (let x = 70; x < 92; x++) {
+          if (Math.abs((y - 37)) > (92 - x) * 0.5) continue;
+          const i = (y * w + x) * 4;
+          buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+        }
+      }
+      return buf;
+    }
+    case 'school-zone': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.schoolGreen));
+      drawTextCentered(buf, w, h, 'SCHOOL', w / 2, h * 0.56, 3, hexToRgba(COLORS.textBlack));
+      return buf;
+    }
+    case 'railroad-advance-warning': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.warningYellow));
+      const black = hexToRgba(COLORS.textBlack);
+      const thickness = 6;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const onDiag1 = Math.abs((x - w * 0.2) - (y - h * 0.2)) < thickness;
+          const onDiag2 = Math.abs((x - w * 0.2) + (y - h * 0.8)) < thickness;
+          const inBounds = x > w * 0.12 && x < w * 0.88 && y > h * 0.12 && y < h * 0.88;
+          if (inBounds && (onDiag1 || onDiag2)) {
+            const i = (y * w + x) * 4;
+            buf[i] = black[0]; buf[i + 1] = black[1]; buf[i + 2] = black[2];
+          }
+        }
+      }
+      return buf;
+    }
+    case 'trail-blaze-marker': {
+      return fillSolid(w, h, hexToRgba(COLORS.blazeBlue));
+    }
+    case 'mile-marker': {
+      const buf = fillSolid(w, h, hexToRgba(COLORS.highwayGreen));
+      drawTextCentered(buf, w, h, '12', w / 2, h * 0.38, 6, hexToRgba(COLORS.white));
+      return buf;
+    }
     case 'carson-trail-marker': {
       const buf = fillSolid(w, h, hexToRgba(COLORS.trailGreen));
       // yellow banner strip across the top

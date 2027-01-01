@@ -11,10 +11,10 @@ renderer.setClearColor(0x0a0d14);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
-camera.position.set(6, 5, 11);
+camera.position.set(9, 9, 20);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(4, 1, 0);
+controls.target.set(4, 1, 7);
 controls.enableDamping = true;
 
 scene.add(new THREE.HemisphereLight(0x8899bb, 0x111115, 0.9));

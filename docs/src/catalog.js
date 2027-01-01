@@ -22,6 +22,11 @@ export const COLORS = {
   woodPostGreen: 0x3a5c3e,
   trailBanner: 0xf3c927,
   trailGreen: 0x2f5a3c,
+  // General-catalog additions (not from the Crooked Run field batch) — see
+  // "General-catalog signs" comment block below CATALOG for provenance.
+  schoolGreen: 0xcddc2b, // approximation of MUTCD "fluorescent yellow-green"
+  highwayGreen: 0x046a38, // FHWA standard highway-marker green
+  blazeBlue: 0x1560bd,
 };
 
 /**
@@ -174,6 +179,158 @@ export const CATALOG = [
       'description), and exact panel size is assumed.',
   },
 ];
+
+// --- General-catalog signs -------------------------------------------------
+// The 9 entries above come from one field-survey batch (Crooked Run bridge,
+// 2026-12-29) and every `note`/`dimensionSource` talks about what Lewis did
+// or didn't personally measure there. The signs below are a separate,
+// deliberately NOT field-observed expansion: common US road/trail signs
+// needed so this library can serve the whole AvioWeave sim (roads, trails,
+// parks, schools), not just the one bridge crossing. Their `dimensionSource`
+// is always 'assumed' — but "assumed" here means "real published MUTCD
+// minimum sign size for that sign code", not an invented guess; the MUTCD
+// sign code is cited in each `note` so the number can be checked against the
+// standard rather than trusted blindly.
+export const GENERAL_CATALOG = [
+  {
+    key: 'yield-sign',
+    title: 'Yield sign',
+    shape: 'triangle',
+    widthM: 36 * IN,
+    heightM: 31 * IN, // equilateral-triangle height for a 36in side, rounded
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.1,
+    pattern: 'yield-border',
+    note: 'White triangle (point down), red border, red "YIELD" text — MUTCD R1-2, ' +
+      '36in standard minimum size. No field measurement; this is a general-catalog ' +
+      'addition, not from the Crooked Run batch.',
+  },
+  {
+    key: 'speed-limit-25',
+    title: 'Speed limit 25',
+    shape: 'rectangle',
+    widthM: 24 * IN,
+    heightM: 30 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.5,
+    text: ['SPEED', 'LIMIT', '25'],
+    note: 'White rectangle, black text — MUTCD R2-1, 24x30in standard size. General-' +
+      'catalog addition (standard size, no field measurement).',
+  },
+  {
+    key: 'one-way',
+    title: 'One way',
+    shape: 'rectangle',
+    widthM: 36 * IN,
+    heightM: 12 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.8,
+    pattern: 'one-way-arrow',
+    text: ['ONE WAY'],
+    note: 'Black rectangle, white arrow + "ONE WAY" text — MUTCD R6-1, 36x12in ' +
+      'standard size. General-catalog addition.',
+  },
+  {
+    key: 'do-not-enter',
+    title: 'Do not enter',
+    shape: 'square',
+    widthM: 30 * IN,
+    heightM: 30 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.5,
+    pattern: 'do-not-enter-bar',
+    note: 'Red square, white horizontal bar with "DO NOT ENTER" text — MUTCD R5-1, ' +
+      '30x30in standard size. General-catalog addition.',
+  },
+  {
+    key: 'deer-crossing',
+    title: 'Deer crossing warning',
+    shape: 'diamond',
+    widthM: 36 * IN,
+    heightM: 36 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.2,
+    pattern: 'deer-silhouette',
+    note: 'Yellow diamond, black deer silhouette — MUTCD W11-3, 36in standard size. ' +
+      'Silhouette is a simplified blocky glyph, same convention as the other ' +
+      'silhouette signs in this catalog, not a traced vector.',
+  },
+  {
+    key: 'curve-warning',
+    title: 'Curve warning',
+    shape: 'diamond',
+    widthM: 36 * IN,
+    heightM: 36 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.2,
+    pattern: 'curve-arrow',
+    note: 'Yellow diamond, black curved-arrow glyph — MUTCD W1-2, 36in standard size. ' +
+      'General-catalog addition.',
+  },
+  {
+    key: 'school-zone',
+    title: 'School zone warning',
+    shape: 'pentagon',
+    widthM: 36 * IN,
+    heightM: 36 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.8,
+    text: ['SCHOOL'],
+    note: 'Fluorescent yellow-green pentagon, black "SCHOOL" text — MUTCD S1-1, ' +
+      '36in standard size (point up). General-catalog addition; first pentagon-' +
+      'shaped sign in this catalog.',
+  },
+  {
+    key: 'railroad-advance-warning',
+    title: 'Railroad advance warning',
+    shape: 'circle',
+    widthM: 36 * IN,
+    heightM: 36 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 1.2,
+    pattern: 'railroad-crossbuck',
+    note: 'Yellow circle, black "X" crossbuck glyph — MUTCD W10-1, 36in standard ' +
+      'diameter. General-catalog addition; first circular sign in this catalog.',
+  },
+  {
+    key: 'trail-blaze-marker',
+    title: 'Trail blaze marker',
+    shape: 'rectangle',
+    widthM: 2 * IN,
+    heightM: 6 * IN,
+    dimensionSource: 'assumed', // common informal trail-blaze size, not an MUTCD code
+    postType: 'round-wood-post',
+    mountHeightM: 1.4,
+    pattern: 'trail-blaze-solid',
+    note: 'Small solid-color rectangle blaze (blue, matching a trail color-coding ' +
+      'scheme) on a thin wooden post — informal trail marking convention, not a ' +
+      'regulatory MUTCD sign. General-catalog addition for the trail/park use case.',
+  },
+  {
+    key: 'mile-marker',
+    title: 'Mile marker',
+    shape: 'rectangle',
+    widthM: 6 * IN,
+    heightM: 18 * IN,
+    dimensionSource: 'assumed',
+    postType: 'round-metal-holes',
+    mountHeightM: 0.6,
+    text: ['12'],
+    note: 'Green rectangle, white number — typical 6x18in highway mile-marker size. ' +
+      'General-catalog addition; the "12" text is a placeholder digit, not tied to ' +
+      'any real mile.',
+  },
+];
+
+CATALOG.push(...GENERAL_CATALOG);
 
 export function getSign(key) {
   const entry = CATALOG.find((s) => s.key === key);

@@ -10,14 +10,23 @@ Built to serve roads first, then airports, railroads and walking/trail paths —
 a post needs to show up consistently across AvioWeave repos (Trace while tracing, Railroad,
 Sim/Terrain for the final render).
 
-**[Live demo](https://avioweave.github.io/signs/)** — a gallery of the 9 catalog signs, with a
+**[Live demo](https://avioweave.github.io/signs/)** — a gallery of all 19 catalog signs (9 from
+the Crooked Run field batch + 10 general-catalog road/trail/school signs), with a
 weathering slider (issue #2) and a headlight-angle/beam-mode slider (issue #3) showing dim
 ambient vs. bright retroreflective return.
 
 ## What's implemented
-- `src/catalog.js` — the 9 signs from `docs/CATALOG.md`, each with shape, size, post type, mount
-  height and a `dimensionSource` ('measured' or 'assumed') flag.
-- `src/shapes.js` — diamond/rectangle/square/octagon 2D shapes, extruded into thin panel geometry.
+- `src/catalog.js` — 19 signs total: the 9 from `docs/CATALOG.md`'s field batch, plus a
+  `GENERAL_CATALOG` of 10 common US road/trail/school signs (yield, speed limit, one way,
+  do not enter, deer crossing, curve warning, school zone, railroad advance warning, trail
+  blaze marker, mile marker) added so the library can serve roads, trails, parks and schools
+  across the whole AvioWeave sim, not just the one field batch. Every entry still has shape,
+  size, post type, mount height and a `dimensionSource` ('measured' or 'assumed') flag; for the
+  general-catalog entries, `note` cites the real MUTCD sign code behind the "assumed" size
+  instead of an invented number.
+- `src/shapes.js` — diamond/rectangle/square/octagon/**triangle/pentagon/circle** 2D shapes,
+  extruded into thin panel geometry (triangle = yield, pentagon = school zone, circle =
+  railroad advance warning — the three new shapes added for the general catalog).
 - `src/face.js` + `src/textures.js` — procedural RGBA pixel buffers (no canvas/DOM dependency, so
   it runs identically in Node tests and the browser) for each sign's artwork: diagonal
   amber/black stripes, a tiny pixel font for the short text signs, a golf-cart silhouette, a
@@ -35,13 +44,14 @@ ambient vs. bright retroreflective return.
     reproducibility.
 - `src/post.js` — round galvanized-steel post with a drilled-hole column (round-metal-holes),
   square 4x4 wood post (square-wood-4x4, used for the stop sign), twin-post mount (Carson trail
-  marker), and a no-post flush-mount case (guardrail-end marker).
+  marker), a thin round wooden post (round-wood-post, trail blaze markers), and a no-post
+  flush-mount case (guardrail-end marker).
 - `src/bracket.js` — a simple strap + bolt mount connecting panel to post.
 - `src/sign.js` — `buildSign(key, opts)` assembles post + bracket + face panel into one
-  `THREE.Group`, mounted at the catalog's recorded height. `buildAllSigns(opts)` builds all 9.
+  `THREE.Group`, mounted at the catalog's recorded height. `buildAllSigns(opts)` builds all 19.
 
 ## Demo
-`docs/index.html` (served as GitHub Pages) renders all 9 signs in a grid with:
+`docs/index.html` (served as GitHub Pages) renders all 19 signs in a grid with:
 - a weathering slider (issue #2) rebuilding every sign's face texture live,
 - a retroreflective on/off toggle, headlight-angle slider, low/high beam selector and a night
   toggle (dims scene ambient so the retroreflective boost is visible) for issue #3,
@@ -49,16 +59,39 @@ ambient vs. bright retroreflective return.
   (pedestrian-crossing diamond, guardrail-end marker).
 
 ## Tests
-`npm test` runs `node --test test/` — 30 tests covering:
-- every catalog shape produces a valid, finite 2D `THREE.Shape` and a non-degenerate
-  `BufferGeometry` (no NaN/Inf vertices, correct bounding-box dimensions, sane panel thickness),
+`npm test` runs `node --test test/` — 35 tests covering:
+- every catalog shape (including the 3 general-catalog additions: triangle, pentagon, circle)
+  produces a valid, finite 2D `THREE.Shape` and a non-degenerate `BufferGeometry` (no NaN/Inf
+  vertices, correct bounding-box dimensions, sane panel thickness),
 - texture-buffer helpers (solid fill, text, diagonal stripes, circle-slash, weathering) stay in
   bounds, are deterministic per seed, and actually darken with increasing weathering,
 - material parameter ranges clamp correctly (paint roughness in [0,1], retroreflective uniforms
   in their documented ranges, high beam strictly brighter/tighter than low beam),
-- `buildSign`/`buildAllSigns` assemble a mounted panel for every one of the 9 catalog signs, posts
+- `buildSign`/`buildAllSigns` assemble a mounted panel for every one of the 19 catalog signs, posts
   are tall enough for their panel, flush-mount signs have no post, and weathering/retroreflective
   options are actually forwarded into the built material/texture.
+
+## General-catalog signs: why a second tier
+The 9 signs above are a specific field-survey batch; everything else in this section is a
+deliberate second tier of common US road/trail/school signs (`GENERAL_CATALOG` in
+`src/catalog.js`) added because 9 signs — all from one small bridge crossing — is too thin to
+serve the whole AvioWeave sim (roads, trails, parks, schools). These are:
+- **Yield** (R1-2, triangle), **Speed limit 25** (R2-1), **One way** (R6-1), **Do not enter**
+  (R5-1), **Deer crossing** (W11-3), **Curve warning** (W1-2), **School zone warning** (S1-1,
+  pentagon), **Railroad advance warning** (W10-1, circle), **Trail blaze marker** (informal,
+  thin wood post), **Mile marker** (informal).
+- Their sizes are real published MUTCD minimums (cited by code in each entry's `note`), not
+  Lewis's field measurements — `dimensionSource: 'assumed'` still applies, but it means "not
+  measured in the field", not "invented".
+- Three new sign SHAPES were needed and added to `src/shapes.js`: `triangleShape` (yield),
+  `pentagonShape` (school zone), `circleShape` (railroad advance warning, via `THREE.Shape
+  .absarc`).
+- One new POST type was needed and added to `src/post.js`: `round-wood-post`, a thin wooden
+  post for trail blaze markers (distinct from the thicker `square-wood-4x4` stop-sign post).
+- Artwork for these (deer silhouette, curve arrow, crossbuck X, one-way arrow, yield border)
+  follows this repo's existing convention of simplified blocky pixel-buffer glyphs, not traced
+  vector art — same honesty-flagging approach as the golf-cart silhouette and Carson trail
+  marker portrait in the original 9.
 
 ## Judgment calls and open items (read before treating this as "done")
 - **Exact panel dimensions for most signs are assumed, not measured.** Lewis's field notes

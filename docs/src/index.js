@@ -3,7 +3,10 @@
 // and docs/CATALOG.md for the source data this module implements.
 
 export { CATALOG, COLORS, getSign } from './catalog.js';
-export { diamondShape, rectangleShape, squareShape, octagonShape, shapeFor, panelGeometry } from './shapes.js';
+export {
+  diamondShape, rectangleShape, squareShape, octagonShape, triangleShape, pentagonShape,
+  circleShape, shapeFor, panelGeometry,
+} from './shapes.js';
 export { buildFaceBuffer, faceTexture } from './face.js';
 export {
   createPaintMaterial, createRetroreflectiveMaterial, setHeadlightAngle, RETRO_RANGES,

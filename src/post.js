@@ -9,6 +9,8 @@ import { COLORS } from './catalog.js';
  *  - 'square-wood-4x4': square wood post (observed painted green on the
  *    back of the stop sign, gray/bare elsewhere).
  *  - 'twin-post': two round/square posts side by side (Carson trail marker).
+ *  - 'round-wood-post': thin round wooden post (trail blaze markers, nailed to
+ *    a post rather than a tree so the sign can still stand alone here).
  *  - 'flush-mount': no post — caller mounts the panel directly (guardrail-end marker).
  */
 export function createPost(type, { height = 1.8 } = {}) {
@@ -48,6 +50,17 @@ export function createPost(type, { height = 1.8 } = {}) {
     const postGeom = new THREE.BoxGeometry(size, height, size);
     postGeom.translate(0, height / 2, 0);
     const postMat = new THREE.MeshStandardMaterial({ color: COLORS.woodPostGreen, roughness: 0.9, metalness: 0 });
+    const post = new THREE.Mesh(postGeom, postMat);
+    post.name = 'post-shaft';
+    group.add(post);
+    return group;
+  }
+
+  if (type === 'round-wood-post') {
+    const radius = 0.035;
+    const postGeom = new THREE.CylinderGeometry(radius, radius * 1.1, height, 12);
+    postGeom.translate(0, height / 2, 0);
+    const postMat = new THREE.MeshStandardMaterial({ color: 0x6b4a30, roughness: 0.95, metalness: 0 });
     const post = new THREE.Mesh(postGeom, postMat);
     post.name = 'post-shaft';
     group.add(post);

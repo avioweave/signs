@@ -61,11 +61,11 @@ test('buildSign retroreflective=false falls back to a plain MeshStandardMaterial
   assert.ok(panel.material instanceof THREE.MeshStandardMaterial);
 });
 
-test('buildAllSigns returns exactly 9 catalog signs, matching docs/CATALOG.md', () => {
+test('buildAllSigns returns exactly 19 catalog signs (9 field batch + 10 general-catalog)', () => {
   const all = buildAllSigns();
-  assert.equal(all.length, 9);
+  assert.equal(all.length, 19);
   const keys = new Set(all.map((s) => s.entry.key));
-  assert.equal(keys.size, 9, 'no duplicate keys');
+  assert.equal(keys.size, 19, 'no duplicate keys');
 });
 
 test('createPost throws on an unknown post type instead of silently returning empty geometry', () => {
@@ -82,4 +82,26 @@ test('createPost round-metal-holes places hole markers along the post height, wi
     }
   });
   assert.ok(holeCount > 0);
+});
+
+test('createPost round-wood-post (trail blaze) builds a single shaft, no holes', () => {
+  const post = createPost('round-wood-post', { height: 1.4 });
+  const shaft = post.getObjectByName('post-shaft');
+  assert.ok(shaft);
+  let holeCount = 0;
+  post.traverse((obj) => { if (obj.name && obj.name.startsWith('post-hole-')) holeCount++; });
+  assert.equal(holeCount, 0);
+});
+
+test('every general-catalog sign builds a valid mounted group (shapes + post type)', () => {
+  for (const key of [
+    'yield-sign', 'speed-limit-25', 'one-way', 'do-not-enter', 'deer-crossing',
+    'curve-warning', 'school-zone', 'railroad-advance-warning', 'trail-blaze-marker',
+    'mile-marker',
+  ]) {
+    const group = buildSign(key);
+    const panel = group.getObjectByName('panel');
+    assert.ok(panel, `${key}: missing panel mesh`);
+    assert.ok(panel.geometry.getAttribute('position').count > 0, `${key}: empty geometry`);
+  }
 });

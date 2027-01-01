@@ -65,3 +65,33 @@ test('octagon shape has 8 points and stays within its bounding width/height', ()
 test('unknown shape name throws instead of silently returning something', () => {
   assert.throws(() => shapeFor('hexagon', 1, 1));
 });
+
+test('triangle shape (yield) produces 3 points within its bounding box', () => {
+  const shape = shapeFor('triangle', 0.9, 0.8);
+  const pts = shape.getPoints();
+  assert.equal(pts.length, 4); // 3 unique + repeated close point
+  for (const p of pts) {
+    assert.ok(Math.abs(p.x) <= 0.45 + 1e-9);
+    assert.ok(Math.abs(p.y) <= 0.4 + 1e-9);
+  }
+});
+
+test('pentagon shape (school zone) has 5 points and stays within bounds', () => {
+  const shape = shapeFor('pentagon', 0.9, 0.9);
+  const pts = shape.getPoints();
+  assert.equal(pts.length, 6); // 5 unique + repeated close point
+  for (const p of pts) {
+    assert.ok(Math.abs(p.x) <= 0.45 + 1e-9);
+    assert.ok(Math.abs(p.y) <= 0.45 + 1e-9);
+  }
+});
+
+test('circle shape (railroad advance warning) stays within its radius', () => {
+  const shape = shapeFor('circle', 0.9, 0.9);
+  const pts = shape.getPoints();
+  assert.ok(pts.length > 8, 'circle should be approximated with many points');
+  for (const p of pts) {
+    const d = Math.sqrt(p.x * p.x + p.y * p.y);
+    assert.ok(d <= 0.45 + 1e-6);
+  }
+});
